@@ -1,0 +1,37 @@
+{
+  "name": "ophth-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ophth-workbench/web dev",
+    "build": "pnpm --filter @ophth-workbench/web build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test && pnpm test:operations && pnpm test:learning && pnpm test:submissions && pnpm test:ward",
+    "test:e2e": "pnpm --filter @ophth-workbench/web test:e2e",
+    "privacy:check": "node scripts/check-privacy.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm privacy:check && pnpm build",
+    "test:operations": "node --test scripts/sync/operations.test.mjs scripts/sync/integration.test.mjs scripts/sync/build-ready.test.mjs scripts/lib/*.test.mjs",
+    "sync:configure": "node scripts/sync/configure.mjs",
+    "sync:database": "node scripts/sync/database.mjs",
+    "sync:migrate": "node scripts/sync/migrate.mjs",
+    "sync:backup": "node scripts/sync/backup.mjs",
+    "sync:restore": "node scripts/sync/restore.mjs",
+    "sync:install": "node scripts/sync/install-services.mjs",
+    "sync:activate": "node scripts/sync/activate.mjs",
+    "test:learning": "node --test scripts/learning/*.test.mjs",
+    "learning:run": "node scripts/learning/worker.mjs",
+    "learning:install": "node scripts/learning/install.mjs",
+    "test:submissions": "node --test scripts/submissions/*.test.mjs",
+    "submissions:run": "node scripts/submissions/worker.mjs",
+    "submissions:install": "node scripts/submissions/install.mjs",
+    "test:ward": "node --test scripts/ward/*.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

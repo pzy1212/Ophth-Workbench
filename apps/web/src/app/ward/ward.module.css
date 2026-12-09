@@ -1,0 +1,419 @@
+/* 导入排班表对话框（病房页其余部分用 spectrum.css 的全局样式）。 */
+:global(.dialog-backdrop) > :global(.dialog).importDialog {
+  width: min(70rem, calc(100vw - 2rem));
+  max-width: 70rem;
+  max-height: calc(100dvh - 3rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.importBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 0.875rem;
+}
+
+:global(.dialog).importDialog .importFooter {
+  flex: none;
+  margin: 0;
+  padding: 0.875rem 1.375rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface2);
+}
+
+.dropZone {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  padding: 0.875rem 1rem;
+  border: 1.5px dashed var(--line2);
+  border-radius: var(--r-lg);
+  background: var(--surface2);
+  transition: border-color 160ms, background-color 160ms;
+}
+
+.dropZone:hover {
+  border-color: var(--m500);
+}
+
+.dropZoneActive {
+  border-color: var(--m500);
+  background: var(--m50);
+}
+
+.dropIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: var(--r-md);
+  background: var(--m100);
+  color: var(--m700);
+}
+
+.dropCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.dropCopy strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropSub {
+  font-size: 0.75rem;
+  color: var(--ink3);
+}
+
+.dropActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.fileButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2rem;
+  padding: 0 0.875rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--m700);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: border-color 160ms, background-color 160ms;
+}
+
+.fileButton:hover {
+  border-color: var(--m500);
+  background: var(--m50);
+}
+
+.fileButton input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.fileButton:focus-within {
+  outline: 2px solid var(--info-500);
+  outline-offset: 2px;
+}
+
+.importTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 1rem;
+  flex-wrap: wrap;
+}
+
+.dateField {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+.dateField input {
+  width: auto;
+  min-width: 9.5rem;
+}
+
+.pasteArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface2);
+}
+
+.pasteArea > label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink2);
+}
+
+.pasteArea textarea {
+  min-height: 7.5rem;
+}
+
+.pasteActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.importHint {
+  font-size: 0.8125rem;
+  color: var(--ink3);
+}
+
+.statusNote {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-md);
+  background: var(--m50);
+  color: var(--m700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.errorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--r-md);
+  background: var(--bad-100);
+  color: var(--bad-700);
+}
+
+.importSplit {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.9fr) minmax(0, 1.35fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.sourcePane {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  max-height: calc(72dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tablePane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.sourceImage {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface2);
+  font-size: 0.8125rem;
+}
+
+.sourceImage summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--m700);
+}
+
+.sourceImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.625rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.importFields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.importTableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.importTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.importTable th,
+.importTable td {
+  border-bottom: 1px dashed var(--line);
+  padding: 0.5rem 0.375rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+.importTable th {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--ink3);
+  background: var(--surface2);
+}
+
+.importTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.importTable th:nth-child(1) { width: 19%; }
+.importTable th:nth-child(2) { width: 37%; }
+.importTable th:nth-child(3) { width: 22%; }
+.importTable th:nth-child(4),
+.importTable th:nth-child(5) { width: 11%; text-align: center; }
+
+.importTable td:nth-child(4),
+.importTable td:nth-child(5) { text-align: center; }
+
+.importTable td > input:not([type="checkbox"]),
+.importTable td > textarea {
+  min-width: 0;
+  width: 100%;
+}
+
+.importTable td > textarea {
+  min-height: 3.5rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.importTable tbody tr[data-selected="true"] {
+  background: var(--m50);
+}
+
+.tableActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 959px) {
+  .importSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sourcePane {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  :global(.dialog-backdrop) > :global(.dialog).importDialog {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .dropActions {
+    width: 100%;
+  }
+
+  .fileButton {
+    flex: 1;
+  }
+
+  .importTableWrap {
+    border: 0;
+    background: transparent;
+  }
+
+  .importTable {
+    display: block;
+    min-width: 0;
+  }
+
+  .importTable thead {
+    display: none;
+  }
+
+  .importTable tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .importTable tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface2);
+  }
+
+  .importTable tbody tr[data-selected="true"] {
+    border-color: var(--m500);
+    background: var(--m50);
+  }
+
+  .importTable td {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .importTable td::before {
+    color: var(--ink3);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .importTable td:nth-child(1)::before { content: "姓名"; }
+  .importTable td:nth-child(2) { grid-column: 1 / -1; order: 2; }
+  .importTable td:nth-child(2)::before { content: "诊断"; }
+  .importTable td:nth-child(3)::before { content: "上级教授"; }
+  .importTable td:nth-child(4),
+  .importTable td:nth-child(5) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    text-align: left;
+    order: 3;
+  }
+  .importTable td:nth-child(4)::before { content: "管床"; }
+  .importTable td:nth-child(5)::before { content: "一助"; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropZone,
+  .fileButton {
+    transition: none;
+  }
+}

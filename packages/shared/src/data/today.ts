@@ -1,0 +1,57 @@
+import type { TodayOverview } from "../types";
+
+export const todayOverview = {
+  id: "today-2026-09-02",
+  date: "2026-09-02",
+  greeting: "早上好，今天先完成一个关键动作。",
+  headline: "先冻结 OCTA 主分析数据，再用两个急症 Case 完成晚间复盘。",
+  primaryTaskId: "today-task-octa-freeze",
+  tasks: [
+    {
+      id: "today-task-octa-freeze",
+      title: "冻结 OCTA-R 主分析数据集",
+      detail: "复核 12 个低信号扫描的排除原因，保留可追溯说明。",
+      domain: "research",
+      priority: "high",
+      status: "in-progress",
+      dueAt: "2026-09-02T18:00:00+08:00",
+      linkedEntityId: "project-octa-repeatability",
+      estimatedMinutes: 50,
+    },
+    {
+      id: "today-task-angle-closure",
+      title: "完成急性房角关闭学习卡",
+      detail: "重点复述急症识别、gonioscopy 与 AS-OCT 的适用差异。",
+      domain: "learning",
+      priority: "medium",
+      status: "todo",
+      dueAt: "2026-09-02T20:40:00+08:00",
+      linkedEntityId: "learn-acute-angle-closure",
+      estimatedMinutes: 30,
+    },
+    {
+      id: "today-task-mgd-figure",
+      title: "复核 MGD 综述 Figure 2",
+      detail: "检查字号、图例与灰阶打印可读性。",
+      domain: "research",
+      priority: "medium",
+      status: "todo",
+      dueAt: null,
+      linkedEntityId: "project-dry-eye-review",
+      estimatedMinutes: 20,
+    },
+  ],
+  diseaseLessonId: "learn-acute-angle-closure",
+  caseReportIds: [
+    "case-acute-angle-closure-synthetic",
+    "case-crao-synthetic",
+  ],
+  projectIds: ["project-octa-repeatability", "project-dry-eye-review"],
+  calendarEventIds: [
+    "calendar-event-ward-round-2026-09-02",
+    "calendar-event-octa-freeze-2026-09-02",
+    "calendar-event-case-study-2026-09-02",
+  ],
+  wardSummaryId: "ward-summary-2026-09-02",
+  systemStatusId: "system-status-primary",
+} as const satisfies TodayOverview;

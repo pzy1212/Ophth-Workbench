@@ -1,0 +1,67 @@
+import type { SystemStatus } from "../types";
+
+export const systemStatuses = [
+  {
+    id: "system-status-primary",
+    state: "not-configured",
+    summary: "当前为本地静态原型；数据库、同步、备份与设备上报尚未配置。",
+    generatedAt: "2026-09-02T08:05:00+08:00",
+    checks: [
+      {
+        id: "system-check-application",
+        kind: "application",
+        label: "本地原型",
+        state: "healthy",
+        checkedAt: "2026-09-02T08:05:00+08:00",
+        detail: "合成 fixture 已加载；这不代表生产服务已部署。",
+        nextDueAt: null,
+      },
+      {
+        id: "system-check-database",
+        kind: "database",
+        label: "PostgreSQL",
+        state: "not-configured",
+        checkedAt: "2026-09-02T08:04:00+08:00",
+        detail: "首版静态原型尚未接入 PostgreSQL。",
+        nextDueAt: null,
+      },
+      {
+        id: "system-check-syncthing",
+        kind: "syncthing",
+        label: "工作文件同步",
+        state: "not-configured",
+        checkedAt: "2026-09-02T07:58:00+08:00",
+        detail: "尚未接入 Syncthing；未来也不会同步活动数据库文件。",
+        nextDueAt: null,
+      },
+      {
+        id: "system-check-database-backup",
+        kind: "database-backup",
+        label: "数据库逻辑备份",
+        state: "not-configured",
+        checkedAt: "2026-09-02T03:10:00+08:00",
+        detail: "尚无数据库，因此未配置 PostgreSQL dump。",
+        nextDueAt: null,
+      },
+      {
+        id: "system-check-restic",
+        kind: "restic-snapshot",
+        label: "附件快照",
+        state: "not-configured",
+        checkedAt: "2026-09-02T03:24:00+08:00",
+        detail: "尚未配置附件存储与 Restic snapshot。",
+        nextDueAt: null,
+      },
+      {
+        id: "system-check-restore-drill",
+        kind: "restore-drill",
+        label: "恢复演练",
+        state: "not-configured",
+        checkedAt: "2026-08-05T19:30:00+08:00",
+        detail: "备份底座尚未实现，暂无可执行的恢复演练。",
+        nextDueAt: null,
+      },
+    ],
+    devices: [],
+  },
+] as const satisfies readonly SystemStatus[];

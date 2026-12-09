@@ -1,0 +1,26 @@
+name: ${WORKBENCH_COMPOSE_PROJECT:-ophth-workbench}
+services:
+  db:
+    image: postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+    restart: unless-stopped
+    command: ["postgres", "-c", "log_statement=none", "-c", "log_min_error_statement=panic", "-c", "log_parameter_max_length_on_error=0", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Use the generated private env file}
+      POSTGRES_USER: ${POSTGRES_USER:?Use the generated private env file}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Use the generated private env file}
+    ports:
+      - "127.0.0.1:${WORKBENCH_PG_PORT:-15432}:5432"
+    volumes:
+      - "${WORKBENCH_RUNTIME_DIR:?Runtime directory must be outside the repository}/postgres:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -q"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "2"
+    stop_grace_period: 30s

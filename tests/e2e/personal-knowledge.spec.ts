@@ -1,0 +1,102 @@
+import { expect, test } from "@playwright/test";
+
+for (const kind of ["case", "lesson"] as const) {
+  test(`${kind} 个人材料可新增、修订、阅读、删除并完整撤销`, { tag: ["@desktop", "@mobile"] }, async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-09-12T10:00:00+08:00"));
+    const transfers: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (["http:", "https:"].includes(url.protocol) && !["127.0.0.1", "localhost"].includes(url.hostname)) transfers.push("external request");
+      if ((request.postData() ?? "").includes("SYNTHETIC-PERSONAL-BODY")) transfers.push("private body in request");
+    });
+    const path = kind === "case" ? "/cases" : "/learn";
+    const kindLabel = kind === "case" ? "病例材料" : "学习材料";
+    const readingLabel = kind === "case" ? "阅读" : "学习";
+    await page.goto(path);
+    // 页头主按钮与“我的材料”空状态里的入口打开同一个表单。
+    await expect(page.getByRole("button", { name: `新增${kindLabel}`, exact: true })).toHaveCount(2);
+    const addButton = page.getByRole("button", { name: `新增${kindLabel}`, exact: true }).first();
+    await expect(addButton).toHaveClass(/btn-primary/);
+    await addButton.click();
+    const dialog = page.getByRole("dialog", { name: `新增${kindLabel}`, exact: true });
+    await dialog.getByRole("button", { name: "添加材料", exact: true }).click();
+    await expect(dialog.getByRole("textbox", { name: "中文标题", exact: true })).toBeFocused();
+    await dialog.getByRole("textbox", { name: "中文标题", exact: true }).fill(`合成个人${kindLabel}`);
+    await dialog.getByRole("textbox", { name: "正文", exact: true }).fill("SYNTHETIC-PERSONAL-BODY\n合成学习材料第二段。");
+    await dialog.getByRole("textbox", { name: "来源题名", exact: true }).fill("合成来源题名");
+    await dialog.getByRole("textbox", { name: "来源链接", exact: true }).fill("https:example.invalid");
+    await dialog.getByRole("button", { name: "添加材料", exact: true }).click();
+    await expect(dialog.getByRole("alert")).toContainText("完整的 http 或 https");
+    await dialog.getByRole("textbox", { name: "来源链接", exact: true }).fill("https://example.invalid/synthetic-source");
+    await dialog.getByRole("button", { name: "添加材料", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await page.getByRole("link", { name: "阅读材料", exact: true }).click();
+    await expect(page.getByRole("heading", { name: `合成个人${kindLabel}`, exact: true })).toBeVisible();
+    await expect(page.getByRole("article", { name: "材料正文", exact: true })).toContainText("SYNTHETIC-PERSONAL-BODY");
+    await expect(page.getByRole("complementary", { name: "来源记录", exact: true })).toContainText("原文未报告");
+    const detailPath = new URL(page.url()).pathname;
+    const reading = page.getByRole("region", { name: `我的${readingLabel}`, exact: true });
+    await reading.getByRole("button", { name: `开始${readingLabel}`, exact: true }).click();
+    await reading.getByRole("button", { name: "标记完成", exact: true }).click();
+    await reading.getByRole("button", { name: "收藏", exact: true }).click();
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem("ophth-workbench:v1")!));
+    const original = before.personalEntries.find((entry: { kind: string }) => entry.kind === kind);
+    await page.getByRole("button", { name: "编辑材料", exact: true }).click();
+    const editor = page.getByRole("dialog", { name: `编辑${kindLabel}`, exact: true });
+    await editor.getByRole("textbox", { name: "中文标题", exact: true }).fill(`已修订合成${kindLabel}`);
+    await editor.getByRole("button", { name: "保存修改", exact: true }).click();
+    await expect(editor).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: `已修订合成${kindLabel}`, exact: true })).toBeVisible();
+    const updated = await page.evaluate(() => JSON.parse(localStorage.getItem("ophth-workbench:v1")!));
+    expect(updated.personalEntries[0]).toMatchObject({ id: original.id, createdAt: original.createdAt, body: original.body, title: `已修订合成${kindLabel}` });
+    expect(updated.readingRecords).toEqual(before.readingRecords);
+    await page.getByRole("button", { name: "删除材料", exact: true }).click();
+    const confirmation = page.getByRole("group", { name: `确认删除材料：已修订合成${kindLabel}` });
+    await expect(confirmation).toBeVisible();
+    await confirmation.getByRole("button", { name: "确认删除", exact: true }).click();
+    // 材料页删除后整页换成“已删除”状态，原地提供“撤销删除”。
+    await expect(page.getByRole("button", { name: "撤销删除", exact: true })).toBeFocused();
+    const deleted = await page.evaluate(() => JSON.parse(localStorage.getItem("ophth-workbench:v1")!));
+    expect(deleted.personalEntries).toEqual([]);
+    expect(deleted.readingRecords).toEqual([]);
+    await page.getByRole("button", { name: "撤销删除", exact: true }).click();
+    const restored = await page.evaluate(() => JSON.parse(localStorage.getItem("ophth-workbench:v1")!));
+    expect(restored.personalEntries).toEqual(updated.personalEntries);
+    expect(restored.readingRecords).toEqual(updated.readingRecords);
+    await page.goto(path);
+    const statusCapsule = page.getByRole("group", { name: kind === "case" ? "阅读状态" : "学习状态", exact: true });
+    await statusCapsule.getByRole("button", { name: /状态：/ }).click();
+    await statusCapsule.getByRole("option", { name: /^收藏 / }).click();
+    await page.getByRole("searchbox", { name: kind === "case" ? "检索病例" : "检索疾病" }).fill(`合成 ${kindLabel}`);
+    await expect(page.getByRole("heading", { name: `已修订合成${kindLabel}`, exact: true })).toBeVisible();
+    await page.goto("/review");
+    await expect(page.getByRole("region", { name: "学习积累" }).getByRole("link", { name: `已修订合成${kindLabel}`, exact: true })).toHaveAttribute("href", detailPath);
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.goto(detailPath);
+    await expect(page.getByRole("heading", { name: `已修订合成${kindLabel}`, exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(transfers).toEqual([]);
+  });
+}
+
+test("空白工作台清除工作和个人记录，不恢复测试教材 @desktop", async ({ page }) => {
+  await page.goto("/inbox");
+  await page.getByRole("button", { name: "新增记录", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "新增记录", exact: true });
+  await dialog.getByLabel("内容").fill("合成清空验收记录");
+  await dialog.getByRole("button", { name: "保存到待整理", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "开始空白工作台", exact: true }).click();
+  await expect(page.getByRole("button", { name: "取消清空", exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "确认开始空白工作台", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("status")).toContainText("已开始空白工作台");
+  await page.reload();
+  await expect(page.getByLabel("当前本地记录数量").getByRole("definition")).toHaveText(["0", "0", "0", "0", "0", "0", "0"]);
+  await page.goto("/cases");
+  await expect(page.getByRole("heading", { name: "病例精读", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "开始精读", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "每日病例", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "还没有个人病例材料", exact: true })).toBeVisible();
+});

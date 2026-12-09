@@ -1,0 +1,673 @@
+.libraryTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.searchField {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 380px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-tertiary);
+  padding: 0 var(--space-3);
+}
+
+.searchField:focus-within {
+  border-color: var(--accent-strong);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.searchField > svg {
+  flex: 0 0 auto;
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.searchField input::placeholder {
+  color: var(--ink-tertiary);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.filters button,
+.resultSummary button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.filters button:hover,
+.resultSummary button:hover {
+  background: var(--surface-subtle);
+  color: var(--accent-strong);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.filters button:disabled,
+.searchField input:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.resultSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--ink-tertiary);
+  font-size: 0.8125rem;
+}
+
+.resultSummary button {
+  color: var(--accent-strong);
+}
+
+.loadingState {
+  margin-top: var(--space-6);
+  color: var(--ink-tertiary);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .searchField {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .filters {
+    width: 100%;
+    gap: 0;
+  }
+
+  .filters button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
+    font-size: 0.75rem;
+  }
+}
+
+.page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-3) 0 var(--space-8);
+}
+
+.headerCopy {
+  max-width: 720px;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+
+.pageHeader h1 {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display, Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.pageHeader p {
+  max-width: 62ch;
+  margin: var(--space-4) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.primaryAction {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
+  background: var(--accent-strong);
+  padding: 0 var(--space-5);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+
+.primaryAction:hover {
+  background: var(--color-accent-hover);
+}
+
+.currentSection,
+.queueSection {
+  margin-top: var(--space-8);
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sectionLabel span:first-child {
+  color: var(--accent-strong);
+}
+
+.currentLesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(264px, 0.85fr);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.lessonMain {
+  min-width: 0;
+  padding: var(--space-8) clamp(var(--space-6), 4vw, var(--space-10)) var(--space-8) 0;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.specialty {
+  margin: var(--space-6) 0 0;
+  color: var(--ink-tertiary);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.lessonMain h2 {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display, Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+}
+
+.englishName {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-tertiary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9375rem;
+}
+
+.lessonMain blockquote {
+  max-width: 68ch;
+  margin: var(--space-6) 0 0;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.redFlagPreview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  max-width: 660px;
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  color: var(--ink-secondary);
+  padding: var(--space-5) 0 0;
+}
+
+.redFlagPreview svg {
+  margin-top: 2px;
+  color: var(--danger);
+}
+
+.redFlagPreview span {
+  color: var(--danger);
+  font-size: 0.6875rem;
+  font-weight: 720;
+}
+
+.redFlagPreview p {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.textAction,
+.rowAction {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.textAction {
+  margin-top: var(--space-6);
+}
+
+.textAction:hover,
+.rowAction:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lessonAside {
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface-subtle);
+  padding: var(--space-8) var(--space-6);
+}
+
+.routeHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--accent-strong);
+}
+
+.routeHeader strong,
+.routeHeader span {
+  display: block;
+}
+
+.routeHeader strong {
+  color: var(--ink);
+  margin-top: var(--space-2);
+  font-family: var(--font-display, Georgia, "Songti SC", SimSun, serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.routeHeader span {
+  margin-top: 2px;
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+}
+
+.routeList {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routeList li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-4) 0;
+}
+
+.routeList li > span {
+  color: var(--ink-tertiary);
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.routeList strong,
+.routeList small {
+  display: block;
+}
+
+.routeList strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.routeList small {
+  margin-top: 2px;
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+}
+
+.reviewMeta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--accent-strong);
+}
+
+.reviewMeta p {
+  margin: 0;
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.queueSection {
+  max-width: 1120px;
+}
+
+.lessonQueue {
+  margin: var(--space-6) 0 0;
+  border-top: 1px solid var(--line);
+  padding: 0;
+  list-style: none;
+}
+
+.lessonRow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-8) 0;
+}
+
+.rowIndex {
+  align-self: start;
+  color: var(--ink-tertiary);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rowCopy {
+  min-width: 0;
+}
+
+.rowCopy h3 {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display, Georgia, "Songti SC", SimSun, serif);
+  font-size: 1.5rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.rowEnglish {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-tertiary);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.875rem;
+}
+
+.rowRecognition {
+  max-width: 76ch;
+  margin: var(--space-3) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.rowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  color: var(--ink-tertiary);
+  font-size: 0.6875rem;
+}
+
+.rowMeta span + span::before {
+  margin-right: var(--space-2);
+  content: "·";
+}
+
+.rowAction {
+  min-height: 40px;
+  padding: 0 var(--space-2);
+}
+
+.emptyState {
+  margin-top: var(--space-8);
+}
+
+.routeState,
+.routeError {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 680px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: var(--space-6);
+}
+
+.routeState > svg,
+.routeError > svg {
+  margin-top: 2px;
+  color: var(--accent-strong);
+}
+
+.routeState strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.routeState p,
+.routeError p {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+
+.routeError > svg {
+  color: var(--danger);
+}
+
+.routeError h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.routeError button {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 980px) {
+  .currentLesson {
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.75fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .primaryAction {
+    min-height: 44px;
+  }
+
+  .currentLesson {
+    grid-template-columns: 1fr;
+  }
+
+  .lessonAside {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .primaryAction {
+    width: 100%;
+  }
+
+  .pageHeader h1 {
+    font-size: 2.625rem;
+  }
+
+  .lessonMain blockquote {
+    font-size: 1rem;
+  }
+
+  .lessonRow {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .rowAction {
+    grid-column: 2;
+    min-height: 44px;
+    justify-self: start;
+  }
+
+  .rowMeta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .rowMeta span + span::before {
+    display: none;
+  }
+}
+
+.routeHeader .routeEyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+}
+.routeHeader > svg {
+  margin-top: var(--space-1);
+}
+.routeList a {
+  display: block;
+  min-height: 44px;
+}
+.routeList a:hover strong {
+  color: var(--accent-strong);
+}
+@media (max-width: 760px) {
+  .lessonMain {
+    padding: var(--space-6) 0;
+  }
+}
+
+.libraryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.libraryBar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.libraryBar nav a {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  color: var(--ink-tertiary);
+  font-size: 0.875rem;
+}
+
+.libraryBar nav a span {
+  font-family: Georgia, serif;
+  font-size: 0.8125rem;
+}
+
+.libraryBar nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.libraryBar nav a[aria-current="page"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--accent-strong);
+}
+
+.libraryBar nav a:hover {
+  color: var(--accent-strong);
+}
+
+.libraryCount {
+  color: var(--ink-tertiary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .libraryBar nav {
+    gap: var(--space-5);
+  }
+  .libraryBar nav a {
+    font-size: 0.8125rem;
+  }
+  .libraryBar nav a span {
+    display: none;
+  }
+  .sectionLabel {
+    align-items: flex-start;
+    font-size: 0.6875rem;
+  }
+  .sectionLabel span:last-child {
+    text-align: right;
+  }
+}

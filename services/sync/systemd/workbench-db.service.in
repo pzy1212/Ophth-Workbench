@@ -1,0 +1,20 @@
+[Unit]
+Description=Ophth Workbench local PostgreSQL
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@REPO@
+Environment=@PATH@
+ExecStart=@NODE@ @DATABASE@ --env @ENV@ --action up
+ExecStop=@NODE@ @DATABASE@ --env @ENV@ --action stop
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+TimeoutStopSec=60
+UMask=0077
+
+[Install]
+WantedBy=default.target

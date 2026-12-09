@@ -1,0 +1,77 @@
+/* 由 source/palettes.py 生成：「光谱」之外的备选配色。切换方式：<html data-palette="mist|sand|celadon|night">。 */
+
+:root[data-palette="mist"] {
+  --coral-50: #fff4f2; --coral-100: #feeae7; --coral-200: #fbd9d4; --coral-400: #ebb3aa; --coral-500: #c98d84; --coral-700: #895953; --coral-800: #66403b;
+  --amber-50: #fcf6ee; --amber-100: #f8eddf; --amber-200: #f2dfc6; --amber-400: #ddbd92; --amber-500: #ba9869; --amber-700: #7d623c; --amber-800: #5d4729;
+  --leaf-50: #f3f9f2; --leaf-100: #e9f3e6; --leaf-200: #d7e8d3; --leaf-400: #afcca9; --leaf-500: #89a982; --leaf-700: #567051; --leaf-800: #3e523a;
+  --teal-50: #f1f9f7; --teal-100: #e4f3f0; --teal-200: #cee9e4; --teal-400: #9fcdc7; --teal-500: #77aaa3; --teal-700: #47716b; --teal-800: #32534e;
+  --sky-50: #f0f8fc; --sky-100: #e3f2f9; --sky-200: #cee7f3; --sky-400: #9fcade; --sky-500: #77a6bc; --sky-700: #476e7f; --sky-800: #32515e;
+  --indigo-50: #f4f7fe; --indigo-100: #e9effd; --indigo-200: #d8e2f9; --indigo-400: #b2c2e9; --indigo-500: #8d9ec8; --indigo-700: #5a6788; --indigo-800: #414b66;
+  --violet-50: #f8f5fc; --violet-100: #f1edfa; --violet-200: #e5def4; --violet-400: #c7bbe1; --violet-500: #a496bf; --violet-700: #6c6181; --violet-800: #4f4760;
+  --berry-50: #fdf4f8; --berry-100: #faeaf1; --berry-200: #f5d9e5; --berry-400: #e1b4c8; --berry-500: #be8ea4; --berry-700: #815a6c; --berry-800: #60414f;
+  --slate-50: #f7f7f5; --slate-100: #f0efec; --slate-200: #e4e1dd; --slate-400: #c6c2bb; --slate-500: #a29e96; --slate-700: #6b6761; --slate-800: #4e4b47;
+  --info-100: #e0effe; --info-500: #5f8eba; --info-700: #3f678c;
+  --bad-100: #ffe6e4; --bad-500: #c76a64; --bad-700: #964844;
+  --bg: #f4f2ef; --bg2: #ece9e5; --surface: #fefdfa; --surface2: #f8f7f4; --line: #dedcd8; --line2: #cdcac5; --field: #83807b; --ink: #25221f; --ink2: #534f4a; --ink3: #716c67; --ink4: #76726d;
+  --ink-hover: #373330;
+  --on-ink: #ffffff; --hover: rgba(24, 27, 32, 0.06); --hairline: rgba(24, 27, 32, 0.08); --scrim: rgba(24, 27, 32, 0.42); --scrim-soft: rgba(24, 27, 32, 0.08); --glass: rgba(255, 255, 255, 0.58); --glass-hi: rgba(255, 255, 255, 0.82); --glass-edge: rgba(24, 27, 32, 0.08); --glass-shadow: 0 18px 44px rgba(24, 27, 32, 0.14), 0 3px 10px rgba(24, 27, 32, 0.06); --frost: rgba(255, 255, 255, 0.46); --frost-line: rgba(255, 255, 255, 0.7); --dock-ink: rgba(24, 27, 32, 0.6); --dock-hl: rgba(255, 255, 255, 0.6); --goo-fill: #ffffff; --goo-fill-a: 0.8; --goo-shadow: #17191d; --goo-shadow-a: 0.16; --goo-rim: #17191d; --goo-rim-a: 0.13;
+  color-scheme: light;
+}
+
+:root[data-palette="sand"] {
+  --coral-50: #fff4f1; --coral-100: #ffeae3; --coral-200: #ffd8cc; --coral-400: #fbac94; --coral-500: #d9856b; --coral-700: #95533e; --coral-800: #703b2b;
+  --amber-50: #fdf6eb; --amber-100: #fbedd9; --amber-200: #f6debc; --amber-400: #e4bb7f; --amber-500: #c29653; --amber-700: #846028; --amber-800: #624618;
+  --leaf-50: #f4f9ef; --leaf-100: #eaf3e2; --leaf-200: #dae8cb; --leaf-400: #b5cc9a; --leaf-500: #90a872; --leaf-700: #5c6f44; --leaf-800: #43522f;
+  --teal-50: #f1f9f6; --teal-100: #e4f3ee; --teal-200: #cfe9e1; --teal-400: #a2cec1; --teal-500: #7aaa9c; --teal-700: #4a7166; --teal-800: #34534a;
+  --sky-50: #f1f8fc; --sky-100: #e4f2f9; --sky-200: #cee6f3; --sky-400: #a0c9e0; --sky-500: #78a6be; --sky-700: #486d80; --sky-800: #33505f;
+  --indigo-50: #f4f7fe; --indigo-100: #eaeffc; --indigo-200: #d9e2f8; --indigo-400: #b3c2e6; --indigo-500: #8e9ec5; --indigo-700: #5b6786; --indigo-800: #424b64;
+  --violet-50: #f9f5fb; --violet-100: #f4ecf6; --violet-200: #ebdcee; --violet-400: #d1b9d7; --violet-500: #ae94b4; --violet-700: #745f79; --violet-800: #564559;
+  --berry-50: #fff4f5; --berry-100: #fee9eb; --berry-200: #fbd8db; --berry-400: #ebb1b7; --berry-500: #c88b92; --berry-700: #88585e; --berry-800: #663f44;
+  --slate-50: #f8f6f5; --slate-100: #f1efec; --slate-200: #e5e1dd; --slate-400: #c8c1ba; --slate-500: #a49d95; --slate-700: #6c6660; --slate-800: #4f4b46;
+  --info-100: #dfeffe; --info-500: #588fbc; --info-700: #39688d;
+  --bad-100: #ffe6e3; --bad-500: #cc675c; --bad-700: #9a463d;
+  --bg: #f5efe7; --bg2: #ebe5dc; --surface: #fffdf9; --surface2: #f9f6ef; --line: #dfd8cf; --line2: #cdc6bd; --field: #817970; --ink: #29211b; --ink2: #574e46; --ink3: #6f665e; --ink4: #777068;
+  --ink-hover: #3a322c;
+  --on-ink: #ffffff; --hover: rgba(24, 27, 32, 0.06); --hairline: rgba(24, 27, 32, 0.08); --scrim: rgba(24, 27, 32, 0.42); --scrim-soft: rgba(24, 27, 32, 0.08); --glass: rgba(255, 255, 255, 0.58); --glass-hi: rgba(255, 255, 255, 0.82); --glass-edge: rgba(24, 27, 32, 0.08); --glass-shadow: 0 18px 44px rgba(24, 27, 32, 0.14), 0 3px 10px rgba(24, 27, 32, 0.06); --frost: rgba(255, 255, 255, 0.46); --frost-line: rgba(255, 255, 255, 0.7); --dock-ink: rgba(24, 27, 32, 0.6); --dock-hl: rgba(255, 255, 255, 0.6); --goo-fill: #ffffff; --goo-fill-a: 0.8; --goo-shadow: #17191d; --goo-shadow-a: 0.16; --goo-rim: #17191d; --goo-rim-a: 0.13;
+  color-scheme: light;
+}
+
+:root[data-palette="celadon"] {
+  --coral-50: #fff4f4; --coral-100: #ffe9e9; --coral-200: #ffd7d7; --coral-400: #f7abad; --coral-500: #d58487; --coral-700: #925255; --coral-800: #6e3b3d;
+  --amber-50: #fcf6ec; --amber-100: #f9eeda; --amber-200: #f3dfbd; --amber-400: #debe82; --amber-500: #bc9956; --amber-700: #7f632b; --amber-800: #5e481b;
+  --leaf-50: #effaf4; --leaf-100: #e1f5e9; --leaf-200: #caecd8; --leaf-400: #97d2b2; --leaf-500: #6daf8c; --leaf-700: #3f7559; --leaf-800: #2b5640;
+  --teal-50: #effaf7; --teal-100: #e0f4f0; --teal-200: #c7ebe4; --teal-400: #91d1c6; --teal-500: #66aea2; --teal-700: #38746a; --teal-800: #25554e;
+  --sky-50: #eef9fd; --sky-100: #def3fa; --sky-200: #c4e9f5; --sky-400: #8ccee2; --sky-500: #60abc0; --sky-700: #337182; --sky-800: #215361;
+  --indigo-50: #f2f7ff; --indigo-100: #e7f0ff; --indigo-200: #d3e3ff; --indigo-400: #a4c3fb; --indigo-500: #7e9fda; --indigo-700: #4d6797; --indigo-800: #374b71;
+  --violet-50: #f7f5ff; --violet-100: #efedfe; --violet-200: #e2defc; --violet-400: #c3bbee; --violet-500: #9f96cd; --violet-700: #68608c; --violet-800: #4c4669;
+  --berry-50: #fdf3fa; --berry-100: #fbe9f5; --berry-200: #f7d7ec; --berry-400: #e4b0d4; --berry-500: #c28ab1; --berry-700: #835776; --berry-800: #613e57;
+  --slate-50: #f5f7f8; --slate-100: #ecf0f1; --slate-200: #dce3e6; --slate-400: #b9c5c9; --slate-500: #94a1a5; --slate-700: #5f6a6d; --slate-800: #454d50;
+  --info-100: #e0efff; --info-500: #588dc3; --info-700: #396693;
+  --bad-100: #ffe6e5; --bad-500: #d06262; --bad-700: #9d4142;
+  --bg: #ecf5f2; --bg2: #e2ece8; --surface: #fbfefd; --surface2: #f3f9f7; --line: #d5dfdc; --line2: #c2cdcc; --field: #717d7f; --ink: #142024; --ink2: #435054; --ink3: #626e72; --ink4: #697578;
+  --ink-hover: #253135;
+  --on-ink: #ffffff; --hover: rgba(24, 27, 32, 0.06); --hairline: rgba(24, 27, 32, 0.08); --scrim: rgba(24, 27, 32, 0.42); --scrim-soft: rgba(24, 27, 32, 0.08); --glass: rgba(255, 255, 255, 0.58); --glass-hi: rgba(255, 255, 255, 0.82); --glass-edge: rgba(24, 27, 32, 0.08); --glass-shadow: 0 18px 44px rgba(24, 27, 32, 0.14), 0 3px 10px rgba(24, 27, 32, 0.06); --frost: rgba(255, 255, 255, 0.46); --frost-line: rgba(255, 255, 255, 0.7); --dock-ink: rgba(24, 27, 32, 0.6); --dock-hl: rgba(255, 255, 255, 0.6); --goo-fill: #ffffff; --goo-fill-a: 0.8; --goo-shadow: #17191d; --goo-shadow-a: 0.16; --goo-rim: #17191d; --goo-rim-a: 0.13;
+  color-scheme: light;
+}
+
+:root[data-palette="night"] {
+  --coral-50: #29120e; --coral-100: #3c1712; --coral-200: #78372d; --coral-400: #ba594b; --coral-500: #ef7866; --coral-700: #feb1a4; --coral-800: #ffcbc2;
+  --amber-50: #231705; --amber-100: #331f00; --amber-200: #684503; --amber-400: #a36e07; --amber-500: #d29120; --amber-700: #e9c087; --amber-800: #f2d4ab;
+  --leaf-50: #0d1e10; --leaf-100: #0e2b14; --leaf-200: #275a31; --leaf-400: #418d50; --leaf-500: #5bb76c; --leaf-700: #a1d7a8; --leaf-800: #bee5c2;
+  --teal-50: #081e1b; --teal-100: #022b27; --teal-200: #115952; --teal-400: #1f8c82; --teal-500: #37b6a9; --teal-700: #94d6cd; --teal-800: #b5e4dd;
+  --sky-50: #081c25; --sky-100: #032836; --sky-200: #12556d; --sky-400: #2186aa; --sky-500: #39aeda; --sky-700: #94d1ee; --sky-800: #b5e1f6;
+  --indigo-50: #13182a; --indigo-100: #1a223f; --indigo-200: #3b4a7c; --indigo-400: #5f75c1; --indigo-500: #7e9af7; --indigo-700: #b2c5ff; --indigo-800: #cbd8ff;
+  --violet-50: #1c1528; --violet-100: #281d3b; --violet-200: #554175; --violet-400: #8668b7; --violet-500: #ae8aea; --violet-700: #d0bbf8; --violet-800: #dfd0fd;
+  --berry-50: #26121c; --berry-100: #381828; --berry-200: #6f3854; --berry-400: #ae5a84; --berry-500: #e079ac; --berry-700: #f3b1cf; --berry-800: #fbc9df;
+  --slate-50: #181a1c; --slate-100: #212428; --slate-200: #494e54; --slate-400: #747b85; --slate-500: #98a1ad; --slate-700: #c2c8cf; --slate-800: #d5d9df;
+  --info-100: #0e2a47; --info-500: #519cec; --info-700: #a4cfff;
+  --bad-100: #481615; --bad-500: #ef6661; --bad-700: #ffb5ae;
+  --bg: #0c0f12; --bg2: #1e2226; --surface: #14171b; --surface2: #1b1e23; --line: #282c30; --line2: #393e43; --field: #646970; --ink: #ebedef; --ink2: #babec3; --ink3: #91969b; --ink4: #80868f;
+  --ink-hover: #d1d3d5;
+  --on-ink: #12151b; --on-solid: #12151b; --leaf-solid: var(--leaf-500); --amber-solid: var(--amber-500); --bad-solid: var(--bad-500); --danger-solid-bg: #c93836; --danger-solid-fg: #ffffff; --hover: rgba(255, 255, 255, 0.07); --hairline: rgba(255, 255, 255, 0.09); --scrim: rgba(0, 0, 0, 0.55); --scrim-soft: rgba(0, 0, 0, 0.32); --glass: rgba(34, 38, 46, 0.55); --glass-hi: rgba(46, 51, 60, 0.8); --glass-edge: rgba(255, 255, 255, 0.08); --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 3px 10px rgba(0, 0, 0, 0.3); --frost: rgba(30, 34, 42, 0.5); --frost-line: rgba(255, 255, 255, 0.1); --dock-ink: rgba(255, 255, 255, 0.62); --dock-hl: rgba(255, 255, 255, 0.09); --goo-fill: #2a2f38; --goo-fill-a: 0.86; --goo-shadow: #000000; --goo-shadow-a: 0.45; --goo-rim: #ffffff; --goo-rim-a: 0.1; --lg-sat: 1.8; --lg-bri: 1; --lg-white: rgba(255, 255, 255, 0.05); --lg-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35); --lg-fallback: rgba(30, 34, 42, 0.72); --lg-rim-1: rgba(255, 255, 255, 0.5); --lg-rim-2: rgba(255, 255, 255, 0.16); --lg-rim-3: rgba(255, 255, 255, 0.14); --lg-rim-4: rgba(255, 255, 255, 0.36); --lg-ink: rgba(236, 240, 246, 0.86); --lg-ink-on: rgba(246, 248, 252, 0.98); --lg-icon-halo: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)); --lg-dot-ring: rgba(0, 0, 0, 0.36); --lg-edge: rgba(0, 0, 0, 0.55); --lg-hair: rgba(255, 255, 255, 0.16); --lg-tip-1: rgba(52, 58, 70, 0.86); --lg-tip-2: rgba(36, 40, 50, 0.8); --lg-sep: rgba(255, 255, 255, 0.18); --lg-sep-hi: rgba(0, 0, 0, 0.4); --mg-bg: rgba(26, 30, 38, 0.64); --mg-rim: rgba(255, 255, 255, 0.09); --mg-solid: rgba(30, 34, 42, 0.96); --aura-a: 0.9;
+  color-scheme: dark;
+}
+
+:root[data-palette="night"] :is(.m-case, .m-learn, .m-proj, .m-ward, .m-cal, .m-rev, .m-todo, .m-inbox, .m-set, .m-home) {
+  --m-solid: var(--m500);
+}

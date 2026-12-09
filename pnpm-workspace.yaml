@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "services/*"
+
+onlyBuiltDependencies:
+  - "@playwright/browser-chromium"
+  - "esbuild"
+  - "sharp"
+  - "unrs-resolver"

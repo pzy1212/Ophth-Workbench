@@ -1,0 +1,100 @@
+.frame {
+  container: case-reader / inline-size;
+}
+
+.reader {
+  min-width: 0;
+}
+
+.list {
+  display: none;
+}
+
+/* The reading area may be a full page or the inset panel opened from Today. */
+@container case-reader (min-width: 760px) and (max-width: 1199px) {
+  .layout:has(> .list) {
+    display: grid;
+    grid-template-columns: clamp(12rem, 23cqi, 17rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .list {
+    position: sticky;
+    top: var(--case-list-top, 0.75rem);
+    display: block;
+    max-height: calc(100dvh - var(--dock-clearance) - var(--case-list-top, 0.75rem) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 0.75rem;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+  }
+
+  .list h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .list h2 svg {
+    color: var(--m700);
+  }
+
+  .list ul {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .list a {
+    display: grid;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--r-sm);
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .list a:hover {
+    background: var(--surface2);
+  }
+
+  .list a[aria-current="page"] {
+    background: var(--m100);
+    color: var(--m800);
+    box-shadow: inset 3px 0 0 var(--m500);
+    font-weight: 700;
+  }
+
+  .list small {
+    color: var(--ink2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .layout:has(> .list) .reader :global(.art-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout:has(> .list) .reader :global(.rail) {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 840px), (max-width: 1023px) and (pointer: coarse) {
+  .frame {
+    --case-list-top: 4.25rem;
+  }
+}
+
+:global(.dsub) .frame {
+  --case-list-top: 0.75rem;
+}

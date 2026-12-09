@@ -1,0 +1,13 @@
+[Unit]
+Description=Ophth Workbench verified PostgreSQL backup
+Requires=workbench-db.service
+After=workbench-db.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+Environment=@PATH@
+ExecStart=@NODE@ @BACKUP@ --env @ENV@
+TimeoutStartSec=1800
+UMask=0077
+NoNewPrivileges=true
